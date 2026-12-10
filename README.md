@@ -2,6 +2,7 @@
 
 Unit tests for your network design, built on
 [Amazon VPC Network Access Analyzer](https://docs.aws.amazon.com/vpc/latest/network-access-analyzer/what-is-network-access-analyzer.html).
+Read the companion article, [AWS Network Access Analyzer: Prove Your Network Is Secure Before Your Auditor Does](https://builder.aws.com/content/3FFGbW48cwPjMw8F63gu4hJpbiB/aws-network-access-analyzer-prove-your-network-is-secure-before-your-auditor-does), for the concepts and a console walkthrough.
 
 > [!IMPORTANT]
 > This sample is for demonstration and testing only and is not intended for production use. The broken test
@@ -109,6 +110,7 @@ changes. See [Configure CI](docs/REFERENCE.md#configure-ci).
   [Cost and duration](docs/REFERENCE.md#cost-and-duration).
 - **Scope:** Network Access Analyzer works in one account and Region, and doesn't evaluate firewall rules. See
   [What the analysis cannot see](docs/REFERENCE.md#what-the-analysis-cannot-see).
+- **Article:** [AWS Network Access Analyzer: Prove Your Network Is Secure Before Your Auditor Does](https://builder.aws.com/content/3FFGbW48cwPjMw8F63gu4hJpbiB/aws-network-access-analyzer-prove-your-network-is-secure-before-your-auditor-does) explains how Network Access Analyzer works and walks through a manual lab.
 - [docs/REFERENCE.md](docs/REFERENCE.md) covers every command and option, the CI role, the orphan sweeper, and how
   to add your own guardrail.
 
