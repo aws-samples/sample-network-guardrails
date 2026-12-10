@@ -1,0 +1,7 @@
+{
+  "scopeId": "ingress-inspection",
+  "compliantStackName": "GuardrailIngressInspectionCompliant",
+  "brokenStackName": "GuardrailIngressInspectionBroken",
+  "expectedCompliantFindingCount": 0,
+  "plantedViolationLogicalIds": ["AppEip", "AppEipAssociation"]
+}

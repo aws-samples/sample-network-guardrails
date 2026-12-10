@@ -1,0 +1,43 @@
+{
+  "name": "sample-network-guardrails-test",
+  "version": "1.0.0",
+  "description": "Unit tests for your network design: Amazon VPC Network Access Analyzer scopes in AWS CDK, proven by paired compliant and broken fixtures.",
+  "license": "MIT-0",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf dist",
+    "test": "npm run build && jest",
+    "fast": "npm run build && node dist/bin/guardrail.js fast",
+    "full": "npm run build && node dist/bin/guardrail.js full",
+    "scopes": "npm run build && node dist/bin/guardrail.js scopes",
+    "deploy": "npm run build && node dist/bin/guardrail.js deploy",
+    "destroy": "npm run build && node dist/bin/guardrail.js destroy",
+    "sweep": "npm run build && node dist/bin/sweep.js",
+    "deploy-my-guardrails": "npm run build && cdk deploy --require-approval never",
+    "destroy-my-guardrails": "npm run build && cdk destroy --force",
+    "setup-ci": "npm run build && node dist/bin/setup-ci.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-cloudformation": "3.1160.0",
+    "@aws-sdk/client-ec2": "3.1160.0",
+    "@aws-sdk/client-elastic-load-balancing-v2": "3.1160.0",
+    "@aws-sdk/client-iam": "3.1160.0",
+    "@aws-sdk/client-service-quotas": "3.1160.0",
+    "@aws-sdk/client-sts": "3.1160.0",
+    "aws-cdk-lib": "2.278.0",
+    "constructs": "10.8.1"
+  },
+  "devDependencies": {
+    "@types/jest": "30.0.0",
+    "@types/node": "20.19.43",
+    "aws-cdk": "2.1146.1",
+    "cdk-nag": "3.1.0",
+    "fast-check": "4.10.2",
+    "jest": "30.5.2",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "scopeId": "internet-ingress",
+  "compliantStackName": "GuardrailInternetIngressCompliant",
+  "brokenStackName": "GuardrailInternetIngressBroken",
+  "expectedCompliantFindingCount": 0,
+  "plantedViolationLogicalIds": ["AppHttpsFromInternet"]
+}

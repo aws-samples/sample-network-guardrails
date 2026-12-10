@@ -1,0 +1,66 @@
+# Orphan sweeper: deletes fixture stacks and resources left behind by crashed or
+# cancelled runs. Selects only resources tagged GuardrailFixture=sample-network-guardrails-test:*
+# that are older than 6 hours.
+#
+# Uses the same repository variables as guardrail-tests.yml (set by `npm run setup-ci`).
+# Skipped until GUARDRAIL_CI_ROLE_ARN and SANDBOX_ACCOUNT_ID are set.
+
+name: orphan-sweep
+
+on:
+  workflow_dispatch:
+  schedule:
+    # CHANGE ME (schedule): daily Orphan_Sweeper. Must fire at least once every 24 hours.
+    - cron: '30 3 * * *'
+
+permissions: {}
+
+env:
+  # CHANGE ME (AWS region / Sandbox_Account / CI_Role ARN): repository variables set by `npm run setup-ci`.
+  AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+  SANDBOX_ACCOUNT_ID: ${{ vars.SANDBOX_ACCOUNT_ID }}
+  GUARDRAIL_CI_ROLE_ARN: ${{ vars.GUARDRAIL_CI_ROLE_ARN }}
+
+jobs:
+  orphan-sweep:
+    name: Orphan sweeper
+    if: >-
+      vars.GUARDRAIL_CI_ROLE_ARN != '' && vars.SANDBOX_ACCOUNT_ID != ''
+      && (github.event_name == 'schedule'
+        || (github.event_name == 'workflow_dispatch'
+          && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)))
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      id-token: write
+    # CHANGE ME (concurrency group): must match deploy-tests in guardrail-tests.yml
+    # (derived from SANDBOX_ACCOUNT_ID, so you never edit it).
+    concurrency:
+      group: guardrail-sandbox-${{ vars.SANDBOX_ACCOUNT_ID }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm run build
+      - name: Assume CI_Role through GitHub OIDC
+        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        with:
+          role-to-assume: ${{ env.GUARDRAIL_CI_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+          role-duration-seconds: 7200
+          role-session-name: guardrail-sweep-${{ github.run_id }}
+      - name: Verify the Sandbox_Account
+        run: |
+          actual="$(aws sts get-caller-identity --query Account --output text)"
+          if [ "$actual" != "$SANDBOX_ACCOUNT_ID" ]; then
+            echo "::error::Account mismatch: assumed role is in account $actual, expected Sandbox_Account $SANDBOX_ACCOUNT_ID. Stopping before the sweep."
+            exit 1
+          fi
+      - name: Delete orphaned fixtures older than 6 hours
+        run: node dist/bin/sweep.js --max-age-hours 6

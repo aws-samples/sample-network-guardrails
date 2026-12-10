@@ -1,0 +1,7 @@
+{
+  "scopeId": "tgw-spoke-isolation",
+  "compliantStackName": "GuardrailTgwSpokeIsolationCompliant",
+  "brokenStackName": "GuardrailTgwSpokeIsolationBroken",
+  "expectedCompliantFindingCount": 0,
+  "plantedViolationLogicalIds": ["SpokeATgwRouteTableSpokeBPropagation", "SpokeATgwRouteTable"]
+}

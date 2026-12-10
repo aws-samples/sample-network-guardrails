@@ -1,0 +1,7 @@
+{
+  "scopeId": "restricted-tier",
+  "compliantStackName": "GuardrailRestrictedTierCompliant",
+  "brokenStackName": "GuardrailRestrictedTierBroken",
+  "expectedCompliantFindingCount": 0,
+  "plantedViolationLogicalIds": ["RestrictedFromBatch"]
+}

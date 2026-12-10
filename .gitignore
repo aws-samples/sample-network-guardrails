@@ -1,0 +1,6 @@
+node_modules/
+dist/
+cdk.out/
+results/
+*.log
+.DS_Store

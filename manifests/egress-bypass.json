@@ -1,0 +1,7 @@
+{
+  "scopeId": "egress-bypass",
+  "compliantStackName": "GuardrailEgressBypassCompliant",
+  "brokenStackName": "GuardrailEgressBypassBroken",
+  "expectedCompliantFindingCount": 0,
+  "plantedViolationLogicalIds": ["WorkloadDefaultRoute", "WorkloadRouteTable"]
+}

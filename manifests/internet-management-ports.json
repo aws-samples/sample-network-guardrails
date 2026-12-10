@@ -1,0 +1,7 @@
+{
+  "scopeId": "internet-management-ports",
+  "compliantStackName": "GuardrailInternetManagementPortsCompliant",
+  "brokenStackName": "GuardrailInternetManagementPortsBroken",
+  "expectedCompliantFindingCount": 0,
+  "plantedViolationLogicalIds": ["RdpFromInternet"]
+}

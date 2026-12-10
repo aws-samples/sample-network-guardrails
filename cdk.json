@@ -1,0 +1,3 @@
+{
+  "app": "node dist/examples/my-guardrails.js"
+}

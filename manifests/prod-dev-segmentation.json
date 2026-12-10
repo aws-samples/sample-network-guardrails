@@ -1,0 +1,7 @@
+{
+  "scopeId": "prod-dev-segmentation",
+  "compliantStackName": "GuardrailProdDevSegmentationCompliant",
+  "brokenStackName": "GuardrailProdDevSegmentationBroken",
+  "expectedCompliantFindingCount": 0,
+  "plantedViolationLogicalIds": ["ProdAttachmentAssociation", "DevTgwRouteTable"]
+}

@@ -1,0 +1,7 @@
+{
+  "scopeId": "database-access",
+  "compliantStackName": "GuardrailDatabaseAccessCompliant",
+  "brokenStackName": "GuardrailDatabaseAccessBroken",
+  "expectedCompliantFindingCount": 0,
+  "plantedViolationLogicalIds": ["DbIngressFromBatch"]
+}
