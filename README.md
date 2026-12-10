@@ -1,4 +1,4 @@
-# sample-network-guardrails
+# Network-Access-Analyzer-GuardRails
 
 Unit tests for your network design, built on
 [Amazon VPC Network Access Analyzer](https://docs.aws.amazon.com/vpc/latest/network-access-analyzer/what-is-network-access-analyzer.html).
